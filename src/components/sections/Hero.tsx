@@ -179,7 +179,7 @@ export function Hero() {
             transition={{ delay: 1.5, duration: 2, ease: "easeInOut" }}
             style={{ overflow: "hidden", whiteSpace: "nowrap", margin: "0 auto" }}
           >
-            "Innovamos el futuro digital contigo"
+            &ldquo;Innovamos el futuro digital contigo&rdquo;
           </motion.p>
         </motion.div>
 

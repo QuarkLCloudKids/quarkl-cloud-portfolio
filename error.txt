@@ -1,0 +1,93 @@
+8:16:29 AM: Netlify Build                                                 
+8:16:29 AM: ────────────────────────────────────────────────────────────────
+8:16:29 AM: ​
+8:16:29 AM: ❯ Version
+8:16:29 AM:   @netlify/build 35.1.4
+8:16:29 AM: ​
+8:16:29 AM: ❯ Flags
+8:16:29 AM:   accountId: 6754de77d8f04faee4e76ee1
+8:16:29 AM:   baseRelDir: true
+8:16:29 AM:   buildId: 68bd858dd1a80a9b37422fe6
+8:16:29 AM:   deployId: 68bd858dd1a80a9b37422fe8
+8:16:29 AM: ​
+8:16:29 AM: ❯ Current directory
+8:16:29 AM:   /opt/build/repo
+8:16:29 AM: ​
+8:16:29 AM: ❯ Config file
+8:16:29 AM:   No config file was defined: using default values.
+8:16:29 AM: ​
+8:16:29 AM: ❯ Context
+8:16:29 AM:   production
+8:16:29 AM: ​
+8:16:29 AM: ❯ Using Next.js Runtime - v5.13.0
+8:16:31 AM: No Next.js cache to restore
+8:16:31 AM: ​
+8:16:31 AM: Build command from Netlify app                                
+8:16:31 AM: ────────────────────────────────────────────────────────────────
+8:16:31 AM: ​
+8:16:31 AM: $ npm run build
+8:16:31 AM: > quarkl-portfolio@0.1.0 build
+8:16:31 AM: > next build --turbopack
+8:16:31 AM: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+8:16:31 AM:    ▲ Next.js 15.5.2 (Turbopack)
+8:16:31 AM:    Creating an optimized production build ...
+8:16:32 AM:  ⚠ Webpack is configured while Turbopack is not, which may cause problems.
+8:16:32 AM:  ⚠ See instructions if you need to configure Turbopack:
+8:16:32 AM:   https://nextjs.org/docs/app/api-reference/next-config-js/turbopack
+8:16:38 AM:  ✓ Finished writing to disk in 4ms
+8:16:38 AM:  ✓ Compiled successfully in 5.9s
+8:16:38 AM:    Linting and checking validity of types ...
+8:16:42 AM: 
+8:16:42 AM: Failed to compile.
+8:16:42 AM: ./src/components/sections/Contacto.tsx
+8:16:42 AM: 6:31  Warning: 'Torus' is defined but never used.  @typescript-eslint/no-unused-vars
+8:16:42 AM: ./src/components/sections/Hero.tsx
+8:16:42 AM: 182:13  Error: `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.  react/no-unescaped-entities
+8:16:42 AM: 182:49  Error: `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.  react/no-unescaped-entities
+8:16:42 AM: ./src/components/sections/HeroSection.tsx
+8:16:42 AM: 279:15  Error: `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.  react/no-unescaped-entities
+8:16:42 AM: 279:51  Error: `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.  react/no-unescaped-entities
+8:16:42 AM: ./src/components/sections/Proyectos.tsx
+8:16:42 AM: 7:17  Warning: 'Text' is defined but never used.  @typescript-eslint/no-unused-vars
+8:16:42 AM: 7:36  Warning: 'Cylinder' is defined but never used.  @typescript-eslint/no-unused-vars
+8:16:42 AM: 354:11  Error: No duplicate props allowed  react/jsx-no-duplicate-props
+8:16:42 AM: 357:11  Error: No duplicate props allowed  react/jsx-no-duplicate-props
+8:16:42 AM: ./src/components/sections/Servicios.tsx
+8:16:42 AM: 19:30  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+8:16:42 AM: ./src/components/sections/SobreNosotros.tsx
+8:16:42 AM: 6:32  Warning: 'Text3D' is defined but never used.  @typescript-eslint/no-unused-vars
+8:16:42 AM: 6:40  Warning: 'Center' is defined but never used.  @typescript-eslint/no-unused-vars
+8:16:42 AM: 134:6  Warning: React Hook useEffect has missing dependencies: 'descripcion', 'mision', and 'vision'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+8:16:42 AM: ./src/components/sections/Testimonios.tsx
+8:16:42 AM: 6:17  Warning: 'Text' is defined but never used.  @typescript-eslint/no-unused-vars
+8:16:42 AM: 6:37  Warning: 'Torus' is defined but never used.  @typescript-eslint/no-unused-vars
+8:16:42 AM: 11:3  Warning: 'UserCircleIcon' is defined but never used.  @typescript-eslint/no-unused-vars
+8:16:42 AM: 178:50  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+8:16:42 AM: 243:15  Error: `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.  react/no-unescaped-entities
+8:16:42 AM: 243:39  Error: `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.  react/no-unescaped-entities
+8:16:42 AM: info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+8:16:42 AM: ​
+8:16:42 AM: "build.command" failed                                        
+8:16:42 AM: ────────────────────────────────────────────────────────────────
+8:16:42 AM: ​
+8:16:42 AM:   Error message
+8:16:42 AM:   Command failed with exit code 1: npm run build (https://ntl.fyi/exit-code-1)
+8:16:42 AM: ​
+8:16:42 AM:   Error location
+8:16:42 AM:   In Build command from Netlify app:
+8:16:42 AM:   npm run build
+8:16:42 AM: ​
+8:16:42 AM:   Resolved config
+8:16:42 AM:   build:
+8:16:42 AM:     command: npm run build
+8:16:42 AM:     commandOrigin: ui
+8:16:42 AM:     publish: /opt/build/repo/.next
+8:16:42 AM:     publishOrigin: ui
+8:16:42 AM:   plugins:
+8:16:42 AM:     - inputs: {}
+8:16:42 AM:       origin: ui
+8:16:42 AM:       package: "@netlify/plugin-nextjs"
+8:16:42 AM: Build failed due to a user error: Build script returned non-zero exit code: 2
+8:16:43 AM: Failed during stage 'building site': Build script returned non-zero exit code: 2 (https://ntl.fyi/exit-code-2)
+8:16:43 AM: Failing build: Failed to build site
+8:16:43 AM: Finished processing build request in 44.32s

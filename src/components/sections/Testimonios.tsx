@@ -3,12 +3,11 @@
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Text, Sphere, Ring, Torus } from '@react-three/drei';
+import { Float, Sphere, Ring } from '@react-three/drei';
 import * as THREE from 'three';
 import { 
   StarIcon,
   ChatBubbleOvalLeftIcon,
-  UserCircleIcon,
   BuildingOfficeIcon,
   ChevronLeftIcon,
   ChevronRightIcon
@@ -175,7 +174,7 @@ function HolographicAvatar({ color, isActive }: { color: string; isActive: boole
 }
 
 // Componente de tarjeta de testimonio
-function TestimonialCard({ testimonio, isActive, index }: { testimonio: Testimonio; isActive: boolean; index: number }) {
+function TestimonialCard({ testimonio, isActive }: { testimonio: Testimonio; isActive: boolean }) {
   return (
     <motion.div
       className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ${
@@ -240,7 +239,7 @@ function TestimonialCard({ testimonio, isActive, index }: { testimonio: Testimon
               animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
               transition={{ delay: 0.4, duration: 0.8 }}
             >
-              "{testimonio.testimonio}"
+              &ldquo;{testimonio.testimonio}&rdquo;
             </motion.blockquote>
 
             {/* Rating */}
@@ -421,7 +420,6 @@ export function Testimonios() {
                 key={testimonio.id}
                 testimonio={testimonio}
                 isActive={index === currentIndex}
-                index={index}
               />
             ))}
           </AnimatePresence>

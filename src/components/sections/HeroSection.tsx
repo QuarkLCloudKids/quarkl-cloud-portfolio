@@ -276,7 +276,7 @@ export function HeroSection({ isActive }: HeroSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.4 }}
             >
-              "Innovamos el futuro digital contigo"
+              &ldquo;Innovamos el futuro digital contigo&rdquo;
             </motion.p>
           </div>
           

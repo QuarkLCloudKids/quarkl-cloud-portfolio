@@ -55,7 +55,7 @@ export function CircularNavigation({ sections, currentSection, onNavigate }: Cir
       y: Math.sin((i * 2 * Math.PI) / (sections.length - 1) - Math.PI / 2) * 120,
       transition: {
         delay: i * 0.1,
-        type: "spring",
+        type: "spring" as const,
         stiffness: 300,
         damping: 20
       }

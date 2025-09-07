@@ -3,7 +3,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Float, Text3D, Center } from '@react-three/drei';
+import { OrbitControls, Float } from '@react-three/drei';
 import * as THREE from 'three';
 
 // Componente 3D de nube digital
@@ -131,7 +131,7 @@ export function SobreNosotros() {
       setTimeout(() => mision.startTyping(), 2000);
       setTimeout(() => vision.startTyping(), 4000);
     }
-  }, [isInView]);
+  }, [isInView, descripcion, mision, vision]);
 
   const valores = [
     { nombre: "Innovación", icono: "💡", descripcion: "Buscamos constantemente nuevas formas de resolver problemas" },

@@ -16,7 +16,7 @@ interface Servicio {
   titulo: string;
   descripcion: string;
   caracteristicas: string[];
-  icono: React.ComponentType<any>;
+  icono: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   color: string;
   gradiente: string;
 }

@@ -4,7 +4,7 @@ import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import React from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Text, Box, Sphere, Cylinder } from '@react-three/drei';
+import { Float, Box, Sphere } from '@react-three/drei';
 import * as THREE from 'three';
 import { 
   EyeIcon, 
@@ -349,15 +349,20 @@ export function Proyectos() {
         <motion.h2 
           className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-electric-blue via-neon-blue to-electric-cyan bg-clip-text text-transparent mb-4"
           initial={{ opacity: 0, y: -30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          animate={{
+          animate={isInView ? {
+            opacity: 1,
+            y: 0,
+            backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
+          } : {
             backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
           }}
           transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: "linear"
+            duration: 0.8,
+            backgroundPosition: {
+              duration: 5,
+              repeat: Infinity,
+              ease: "linear"
+            }
           }}
           style={{
             backgroundSize: '200% 200%'
