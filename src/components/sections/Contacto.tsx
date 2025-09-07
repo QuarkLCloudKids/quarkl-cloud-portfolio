@@ -131,7 +131,7 @@ function FormField({
           required={required}
           rows={multiline ? 4 : undefined}
           className={`
-            w-full px-4 py-3 bg-dark-800/50 backdrop-blur-sm border-2 rounded-lg
+            w-full px-3 sm:px-4 py-2 sm:py-3 bg-dark-800/50 backdrop-blur-sm border-2 rounded-lg
             text-white placeholder-white/40 transition-all duration-300
             focus:outline-none focus:bg-dark-800/70
             ${error 
@@ -140,7 +140,7 @@ function FormField({
                 ? 'border-electric-blue shadow-glow-blue' 
                 : 'border-white/20 hover:border-white/40'
             }
-            ${multiline ? 'resize-none min-h-[100px]' : ''}
+            ${multiline ? 'resize-none min-h-[80px] sm:min-h-[100px]' : ''}
           `}
         />
         
@@ -213,9 +213,9 @@ function ContactInfo() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <motion.h3 
-        className="text-2xl font-bold text-white mb-8"
+        className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 lg:mb-8"
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8 }}
@@ -228,19 +228,19 @@ function ContactInfo() {
         return (
           <motion.div
             key={item.label}
-            className="group flex items-center space-x-4 p-4 bg-dark-800/30 backdrop-blur-sm border border-white/10 rounded-lg hover:border-white/30 hover:bg-dark-800/50 transition-all duration-300 cursor-pointer"
+            className="group flex items-center space-x-3 sm:space-x-4 p-3 sm:p-4 bg-dark-800/30 backdrop-blur-sm border border-white/10 rounded-lg hover:border-white/30 hover:bg-dark-800/50 transition-all duration-300 cursor-pointer"
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: index * 0.1, duration: 0.8 }}
             whileHover={{ scale: 1.02, x: 10 }}
           >
-            <div className={`p-3 bg-gradient-to-r ${item.gradient} rounded-lg group-hover:shadow-glow transition-all duration-300`}>
-              <IconComponent className="w-6 h-6 text-white" />
+            <div className={`p-2 sm:p-3 bg-gradient-to-r ${item.gradient} rounded-lg group-hover:shadow-glow transition-all duration-300`}>
+              <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             
             <div>
-              <p className="text-white/60 text-sm font-medium">{item.label}</p>
-              <p className="text-white font-semibold group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
+              <p className="text-white/60 text-xs sm:text-sm font-medium">{item.label}</p>
+              <p className="text-white font-semibold text-sm sm:text-base group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
                 {item.value}
               </p>
             </div>
@@ -259,7 +259,7 @@ function ContactInfo() {
           Síguenos en:
         </h4>
         
-        <div className="flex space-x-4">
+        <div className="flex space-x-3 sm:space-x-4">
           {[
             { name: 'LinkedIn', color: 'electric-blue', icon: '💼' },
             { name: 'Instagram', color: 'neon-purple', icon: '📸' },
@@ -268,7 +268,7 @@ function ContactInfo() {
           ].map((social, index) => (
             <motion.button
               key={social.name}
-              className={`w-12 h-12 bg-gradient-to-r from-${social.color}/20 to-${social.color}/10 border border-${social.color}/30 rounded-lg flex items-center justify-center text-xl hover:shadow-glow hover:scale-110 transition-all duration-300`}
+              className={`w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-${social.color}/20 to-${social.color}/10 border border-${social.color}/30 rounded-lg flex items-center justify-center text-lg sm:text-xl hover:shadow-glow hover:scale-110 transition-all duration-300`}
               whileHover={{ rotate: 360 }}
               whileTap={{ scale: 0.9 }}
               initial={{ opacity: 0, scale: 0 }}
@@ -365,7 +365,7 @@ export function Contacto() {
     <section 
       ref={ref}
       id="contacto"
-      className="relative w-full max-h-screen overflow-y-auto bg-gradient-to-br from-dark-900 via-dark-800 to-dark-700"
+      className="relative w-full min-h-screen bg-gradient-to-br from-dark-900 via-dark-800 to-dark-700 py-8 sm:py-0"
     >
       {/* Fondo 3D */}
       <div className="absolute inset-0 opacity-30">
@@ -383,9 +383,9 @@ export function Contacto() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-purple/5 rounded-full blur-3xl" />
 
       {/* Encabezado */}
-      <div className="relative z-10 text-center py-8">
+      <div className="relative z-10 text-center py-4 sm:py-6 lg:py-8 px-4 sm:px-0">
         <motion.h2 
-          className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-electric-blue via-neon-blue to-electric-cyan bg-clip-text text-transparent mb-4"
+          className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-electric-blue via-neon-blue to-electric-cyan bg-clip-text text-transparent mb-3 sm:mb-4"
           initial={{ opacity: 0, y: -30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
@@ -401,7 +401,7 @@ export function Contacto() {
         />
         
         <motion.p 
-          className="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed"
+          className="text-sm sm:text-base lg:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed px-4"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ delay: 0.3, duration: 0.8 }}
@@ -411,9 +411,9 @@ export function Contacto() {
       </div>
 
       {/* Contenido principal */}
-      <div className="relative z-10 px-8 pb-8 max-h-[calc(100vh-200px)] overflow-y-auto">
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8 pb-4 sm:pb-6 lg:pb-8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
             {/* Información de contacto */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -425,14 +425,14 @@ export function Contacto() {
 
             {/* Formulario */}
             <motion.div
-              className="bg-dark-800/30 backdrop-blur-sm border border-white/10 rounded-2xl p-8"
+              className="bg-dark-800/30 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-6 lg:p-8"
               initial={{ opacity: 0, x: 50 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.4, duration: 0.8 }}
             >
               {!isSubmitted ? (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <FormField
                       label="Nombre completo"
                       name="nombre"
@@ -455,7 +455,7 @@ export function Contacto() {
                     />
                   </div>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <FormField
                       label="Empresa"
                       name="empresa"
@@ -496,7 +496,7 @@ export function Contacto() {
                   <motion.button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 px-8 bg-gradient-to-r from-electric-blue to-neon-blue text-white font-bold rounded-lg shadow-glow-blue hover:shadow-glow-blue-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center space-x-3"
+                    className="w-full py-3 sm:py-4 px-6 sm:px-8 bg-gradient-to-r from-electric-blue to-neon-blue text-white font-bold rounded-lg shadow-glow-blue hover:shadow-glow-blue-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center space-x-2 sm:space-x-3 text-sm sm:text-base"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
@@ -515,7 +515,7 @@ export function Contacto() {
                 </form>
               ) : (
                 <motion.div 
-                  className="text-center py-12"
+                  className="text-center py-8 sm:py-12"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5 }}
@@ -525,14 +525,14 @@ export function Contacto() {
                     animate={{ scale: 1 }}
                     transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
                   >
-                    <CheckCircleIcon className="w-16 h-16 text-neon-green mx-auto mb-4" />
+                    <CheckCircleIcon className="w-12 h-12 sm:w-16 sm:h-16 text-neon-green mx-auto mb-3 sm:mb-4" />
                   </motion.div>
                   
-                  <h3 className="text-2xl font-bold text-white mb-2">
+                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
                     ¡Mensaje Enviado!
                   </h3>
                   
-                  <p className="text-white/80">
+                  <p className="text-sm sm:text-base text-white/80">
                     Gracias por contactarnos. Te responderemos pronto.
                   </p>
                 </motion.div>

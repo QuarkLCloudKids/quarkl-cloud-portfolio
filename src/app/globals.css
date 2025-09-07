@@ -24,6 +24,7 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   overflow: hidden;
+  touch-action: pan-x;
 }
 
 /* Estilos para el scroll horizontal */
@@ -31,6 +32,7 @@ body {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
+  position: relative;
 }
 
 .horizontal-scroll-content {
@@ -56,6 +58,28 @@ body {
   padding: 0;
   box-sizing: border-box;
   overflow: visible;
+}
+
+/* Mejoras para móviles */
+@media (max-width: 768px) {
+  .section-container {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .section-content {
+    padding: 1rem 0;
+  }
+  
+  /* Ocultar scrollbar en móviles */
+  .section-container::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .section-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
 /* Scrollbar personalizado para las secciones */

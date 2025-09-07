@@ -6,7 +6,6 @@ import {
   HomeIcon, 
   UserGroupIcon, 
   CogIcon, 
-  BriefcaseIcon, 
   ChatBubbleLeftRightIcon, 
   EnvelopeIcon 
 } from '@heroicons/react/24/outline';
@@ -26,7 +25,6 @@ const icons = [
   HomeIcon,
   UserGroupIcon,
   CogIcon,
-  BriefcaseIcon,
   ChatBubbleLeftRightIcon,
   EnvelopeIcon
 ];
@@ -63,11 +61,11 @@ export function CircularNavigation({ sections, currentSection, onNavigate }: Cir
   };
 
   return (
-    <div className="fixed left-8 top-1/2 transform -translate-y-1/2 z-50">
+    <div className="fixed left-4 sm:left-8 top-1/2 transform -translate-y-1/2 z-50">
       <div className="relative">
         {/* Botón central */}
         <motion.button
-          className="relative w-16 h-16 bg-gradient-to-br from-neon-blue via-neon-purple to-neon-pink rounded-full flex items-center justify-center shadow-lg shadow-neon-blue/25 border border-neon-blue/30"
+          className="relative w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-neon-blue via-neon-purple to-neon-pink rounded-full flex items-center justify-center shadow-lg shadow-neon-blue/25 border border-neon-blue/30"
           variants={centerButtonVariants}
           initial="initial"
           whileHover="hover"
@@ -91,7 +89,7 @@ export function CircularNavigation({ sections, currentSection, onNavigate }: Cir
             animate={{ rotate: isExpanded ? 45 : 0 }}
             transition={{ duration: 0.3 }}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="sm:w-6 sm:h-6">
               <path 
                 d="M12 2L2 7L12 12L22 7L12 2Z" 
                 stroke="currentColor" 
@@ -142,7 +140,7 @@ export function CircularNavigation({ sections, currentSection, onNavigate }: Cir
             return (
               <motion.button
                 key={index}
-                className={`absolute w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+                className={`absolute w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
                   isActive 
                     ? 'bg-gradient-to-br from-neon-blue to-neon-purple shadow-lg shadow-neon-blue/50 border border-neon-blue/50' 
                     : 'bg-black/80 border border-white/20 hover:border-neon-blue/50 hover:bg-neon-blue/10'
@@ -185,14 +183,14 @@ export function CircularNavigation({ sections, currentSection, onNavigate }: Cir
                 )}
                 
                 <IconComponent 
-                  className={`w-5 h-5 relative z-10 ${
+                  className={`w-4 h-4 sm:w-5 sm:h-5 relative z-10 ${
                     isActive ? 'text-white' : 'text-white/70'
                   }`} 
                 />
                 
                 {/* Tooltip */}
                 <motion.div
-                  className="absolute left-16 top-1/2 transform -translate-y-1/2 bg-black/90 text-white text-xs px-3 py-1 rounded-lg border border-neon-blue/30 whitespace-nowrap"
+                  className="absolute left-12 sm:left-16 top-1/2 transform -translate-y-1/2 bg-black/90 text-white text-xs px-2 sm:px-3 py-1 rounded-lg border border-neon-blue/30 whitespace-nowrap hidden sm:block"
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -10 }}
@@ -208,7 +206,7 @@ export function CircularNavigation({ sections, currentSection, onNavigate }: Cir
         
         {/* Indicador de sección actual */}
         <motion.div
-          className="absolute -right-6 top-1/2 transform -translate-y-1/2 text-white/50 text-xs font-medium"
+          className="absolute -right-4 sm:-right-6 top-1/2 transform -translate-y-1/2 text-white/50 text-xs font-medium hidden md:block"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}

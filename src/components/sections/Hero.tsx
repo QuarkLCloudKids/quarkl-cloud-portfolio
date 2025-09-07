@@ -70,7 +70,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative w-full h-screen bg-gradient-to-br from-dark-900 via-dark-800 to-dark-700 flex items-center justify-center">
+    <section className="relative w-full h-screen bg-gradient-to-br from-dark-900 via-dark-800 to-dark-700 flex items-center justify-center overflow-hidden">
       {/* Partículas de fondo */}
       <div className="absolute inset-0">
         {particles.map(particle => (
@@ -130,7 +130,7 @@ export function Hero() {
       </svg>
 
       {/* Contenido principal */}
-      <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
+      <div className="relative z-10 text-center max-w-4xl mx-auto px-4 sm:px-6">
         {/* Logo animado */}
         <motion.div
           className="mb-8"
@@ -139,7 +139,7 @@ export function Hero() {
           transition={{ duration: 1, ease: "easeOut" }}
         >
           <motion.h1
-            className="text-6xl md:text-8xl font-bold text-white"
+            className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white"
             animate={{
               textShadow: [
                 "0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 30px #00d4ff",
@@ -156,7 +156,7 @@ export function Hero() {
             QUARKL
           </motion.h1>
           <motion.div
-            className="text-2xl md:text-4xl font-light text-white/80 mt-2"
+            className="text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light text-white/80 mt-2"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
@@ -167,13 +167,13 @@ export function Hero() {
 
         {/* Eslogan con efecto typewriter */}
         <motion.div
-          className="mb-12"
+          className="mb-8 sm:mb-12"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
         >
           <motion.p
-            className="text-xl md:text-2xl text-white/90 font-light tracking-wide"
+            className="text-base xs:text-lg sm:text-xl md:text-2xl text-white/90 font-light tracking-wide px-2"
             initial={{ width: 0 }}
             animate={{ width: "100%" }}
             transition={{ delay: 1.5, duration: 2, ease: "easeInOut" }}
@@ -190,7 +190,7 @@ export function Hero() {
           transition={{ delay: 2, duration: 0.8 }}
         >
           <motion.button
-            className="group relative px-8 py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full text-white font-semibold text-lg overflow-hidden"
+            className="group relative px-6 xs:px-8 py-3 xs:py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full text-white font-semibold text-base xs:text-lg overflow-hidden"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => {
@@ -239,12 +239,12 @@ export function Hero() {
 
         {/* Indicador de scroll */}
         <motion.div
-          className="absolute bottom-8 right-8 flex items-center space-x-2 text-white/60"
+          className="absolute bottom-4 right-4 sm:bottom-8 sm:right-8 flex items-center space-x-2 text-white/60"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 3, duration: 1 }}
         >
-          <span className="text-sm font-light">Desliza horizontalmente</span>
+          <span className="text-xs sm:text-sm font-light hidden xs:block">Desliza horizontalmente</span>
           <motion.div
             animate={{
               x: [0, 10, 0]

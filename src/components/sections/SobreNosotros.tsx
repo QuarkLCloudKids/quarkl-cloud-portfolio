@@ -145,7 +145,7 @@ export function SobreNosotros() {
     <section 
       ref={ref}
       id="sobre-nosotros"
-      className="relative w-full max-h-screen overflow-y-auto bg-gradient-to-br from-dark-800 via-dark-700 to-dark-900 flex items-center justify-center"
+      className="relative w-full min-h-screen bg-gradient-to-br from-dark-800 via-dark-700 to-dark-900 flex items-center justify-center py-8 sm:py-0"
     >
       {/* Fondo con patrón de circuitos */}
       <div className="absolute inset-0 opacity-10">
@@ -159,16 +159,16 @@ export function SobreNosotros() {
         </svg>
       </div>
 
-      <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
         {/* Contenido de texto */}
-        <div className="space-y-8">
+        <div className="space-y-4 sm:space-y-6 lg:space-y-8">
           {/* Título */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent mb-4">
+            <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent mb-3 sm:mb-4">
               Sobre Nosotros
             </h2>
             <div className="w-20 h-1 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full" />
@@ -176,15 +176,15 @@ export function SobreNosotros() {
 
           {/* Descripción con typewriter */}
           <motion.div
-            className="space-y-6"
+            className="space-y-3 sm:space-y-4 lg:space-y-6"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ delay: 0.3, duration: 0.8 }}
           >
-            <div className="bg-dark-800/50 backdrop-blur-sm border border-neon-blue/20 rounded-xl p-6 min-h-[120px]">
-              <h3 className="text-xl font-semibold text-white mb-3">¿Quiénes Somos?</h3>
-              <div className="h-16 overflow-hidden">
-                <p className="text-white/80 leading-relaxed font-mono text-sm">
+            <div className="bg-dark-800/50 backdrop-blur-sm border border-neon-blue/20 rounded-xl p-4 sm:p-6 min-h-[100px] sm:min-h-[120px]">
+              <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">¿Quiénes Somos?</h3>
+              <div className="min-h-[60px] sm:h-16 overflow-hidden">
+                <p className="text-white/80 leading-relaxed font-mono text-xs sm:text-sm">
                   {descripcion.displayText}
                   <motion.span
                     className="inline-block w-2 h-4 bg-neon-blue ml-1"
@@ -195,10 +195,10 @@ export function SobreNosotros() {
               </div>
             </div>
 
-            <div className="bg-dark-800/50 backdrop-blur-sm border border-neon-purple/20 rounded-xl p-6 min-h-[120px]">
-              <h3 className="text-xl font-semibold text-white mb-3">Nuestra Misión</h3>
-              <div className="h-16 overflow-hidden">
-                <p className="text-white/80 leading-relaxed font-mono text-sm">
+            <div className="bg-dark-800/50 backdrop-blur-sm border border-neon-purple/20 rounded-xl p-4 sm:p-6 min-h-[100px] sm:min-h-[120px]">
+              <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">Nuestra Misión</h3>
+              <div className="min-h-[60px] sm:h-16 overflow-hidden">
+                <p className="text-white/80 leading-relaxed font-mono text-xs sm:text-sm">
                   {mision.displayText}
                   {!mision.isComplete && (
                     <motion.span
@@ -211,10 +211,10 @@ export function SobreNosotros() {
               </div>
             </div>
 
-            <div className="bg-dark-800/50 backdrop-blur-sm border border-electric-blue/20 rounded-xl p-6 min-h-[120px]">
-              <h3 className="text-xl font-semibold text-white mb-3">Nuestra Visión</h3>
-              <div className="h-16 overflow-hidden">
-                <p className="text-white/80 leading-relaxed font-mono text-sm">
+            <div className="bg-dark-800/50 backdrop-blur-sm border border-electric-blue/20 rounded-xl p-4 sm:p-6 min-h-[100px] sm:min-h-[120px]">
+              <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">Nuestra Visión</h3>
+              <div className="min-h-[60px] sm:h-16 overflow-hidden">
+                <p className="text-white/80 leading-relaxed font-mono text-xs sm:text-sm">
                   {vision.displayText}
                   {!vision.isComplete && (
                     <motion.span
@@ -234,19 +234,19 @@ export function SobreNosotros() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 1, duration: 0.8 }}
           >
-            <h3 className="text-2xl font-semibold text-white mb-4">Nuestros Valores</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4">Nuestros Valores</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-2 sm:gap-3">
               {valores.map((valor, index) => (
                 <motion.div
                   key={valor.nombre}
-                  className="group bg-dark-800/30 backdrop-blur-sm border border-white/10 rounded-lg p-3 hover:border-neon-blue/50 transition-all duration-300 cursor-pointer"
+                  className="group relative bg-dark-800/30 backdrop-blur-sm border border-white/10 rounded-lg p-2 sm:p-3 hover:border-neon-blue/50 transition-all duration-300 cursor-pointer"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ delay: 1.2 + index * 0.1, duration: 0.5 }}
                   whileHover={{ scale: 1.05, y: -5 }}
                 >
-                  <div className="text-2xl mb-2">{valor.icono}</div>
-                  <h4 className="text-white font-medium text-sm">{valor.nombre}</h4>
+                  <div className="text-xl sm:text-2xl mb-1 sm:mb-2">{valor.icono}</div>
+                  <h4 className="text-white font-medium text-xs sm:text-sm">{valor.nombre}</h4>
                   
                   {/* Tooltip */}
                   <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-dark-900 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap z-10">
@@ -260,7 +260,7 @@ export function SobreNosotros() {
 
         {/* Animación 3D */}
         <motion.div
-          className="h-96 lg:h-full"
+          className="h-64 sm:h-80 lg:h-96 xl:h-full order-first lg:order-last"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ delay: 0.5, duration: 1 }}

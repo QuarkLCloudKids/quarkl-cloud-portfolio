@@ -6,7 +6,7 @@ import { CircularNavigation } from '@/components/ui/CircularNavigation';
 import { Hero } from '@/components/sections/Hero';
 import { SobreNosotros } from '@/components/sections/SobreNosotros';
 import { Servicios } from '@/components/sections/Servicios';
-import { Proyectos } from '@/components/sections/Proyectos';
+
 import { Testimonios } from '@/components/sections/Testimonios';
 import { Contacto } from '@/components/sections/Contacto';
 
@@ -14,7 +14,6 @@ const sections = [
   { id: 'hero', title: 'Inicio' },
   { id: 'sobre-nosotros', title: 'Sobre Nosotros' },
   { id: 'servicios', title: 'Servicios' },
-  { id: 'proyectos', title: 'Proyectos' },
   { id: 'testimonios', title: 'Testimonios' },
   { id: 'contacto', title: 'Contacto' }
 ];
@@ -137,9 +136,8 @@ export default function Home() {
               {index === 0 && <Hero />}
               {index === 1 && <SobreNosotros />}
               {index === 2 && <Servicios />}
-              {index === 3 && <Proyectos />}
-              {index === 4 && <Testimonios />}
-              {index === 5 && <Contacto />}
+              {index === 3 && <Testimonios />}
+              {index === 4 && <Contacto />}
             </div>
           </div>
         ))}

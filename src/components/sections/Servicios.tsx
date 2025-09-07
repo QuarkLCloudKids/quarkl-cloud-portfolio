@@ -133,13 +133,13 @@ function ServiceCard({ servicio, index, isInView }: ServiceCardProps) {
       className="group relative"
       initial={{ opacity: 0, y: 50, rotateX: -15 }}
       animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
-      transition={{ delay: index * 0.2, duration: 0.8, ease: "easeOut" }}
+      transition={{ delay: index * 0.1, duration: 0.8, ease: "easeOut" }}
       style={{ perspective: '1000px' }}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
     >
       <motion.div
-        className="relative bg-dark-800/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6 h-full overflow-hidden cursor-pointer"
+        className="relative bg-dark-800/50 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-6 h-full overflow-hidden cursor-pointer"
         whileHover={{ 
           scale: 1.05, 
           rotateY: 5, 
@@ -173,7 +173,7 @@ function ServiceCard({ servicio, index, isInView }: ServiceCardProps) {
         <div className="relative z-10">
           {/* Icono */}
           <motion.div
-            className={`w-16 h-16 rounded-xl bg-gradient-to-br ${servicio.gradiente} p-3 mb-4 shadow-lg`}
+            className={`w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-gradient-to-br ${servicio.gradiente} p-2 sm:p-3 mb-3 sm:mb-4 shadow-lg`}
             whileHover={{ rotate: 360, scale: 1.1 }}
             transition={{ duration: 0.6 }}
           >
@@ -181,25 +181,25 @@ function ServiceCard({ servicio, index, isInView }: ServiceCardProps) {
           </motion.div>
 
           {/* Título */}
-          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
+          <h3 className="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
             {servicio.titulo}
           </h3>
 
           {/* Descripción */}
-          <p className="text-white/70 text-sm leading-relaxed mb-4 group-hover:text-white/90 transition-colors duration-300">
+          <p className="text-white/70 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 group-hover:text-white/90 transition-colors duration-300">
             {servicio.descripcion}
           </p>
 
           {/* Características */}
           <div className="space-y-2">
-            <h4 className="text-white/80 text-xs font-semibold uppercase tracking-wide mb-2">
+            <h4 className="text-white/80 text-xs font-semibold uppercase tracking-wide mb-1 sm:mb-2">
               Tecnologías:
             </h4>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1 sm:gap-2">
               {servicio.caracteristicas.map((caracteristica, i) => (
                 <motion.span
                   key={i}
-                  className="px-2 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20 group-hover:border-white/40 group-hover:bg-white/20 transition-all duration-300"
+                  className="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20 group-hover:border-white/40 group-hover:bg-white/20 transition-all duration-300"
                   whileHover={{ scale: 1.05 }}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
@@ -213,7 +213,7 @@ function ServiceCard({ servicio, index, isInView }: ServiceCardProps) {
 
           {/* Botón de acción */}
           <motion.button
-            className={`mt-6 w-full py-2 px-4 bg-gradient-to-r ${servicio.gradiente} text-white font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:shadow-lg hover:shadow-${servicio.color}/25`}
+            className={`mt-4 sm:mt-6 w-full py-2 px-4 bg-gradient-to-r ${servicio.gradiente} text-white font-medium text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:shadow-lg hover:shadow-${servicio.color}/25`}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -237,7 +237,7 @@ export function Servicios() {
     <section 
       ref={ref}
       id="servicios"
-      className="relative w-full max-h-screen overflow-y-auto bg-gradient-to-br from-dark-900 via-dark-800 to-dark-700 flex items-center"
+      className="relative w-full min-h-screen bg-gradient-to-br from-dark-900 via-dark-800 to-dark-700 flex items-center py-8 sm:py-0"
     >
       {/* Fondo con patrón hexagonal */}
       <div className="absolute inset-0 opacity-5">
@@ -256,16 +256,16 @@ export function Servicios() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-purple/5 rounded-full blur-3xl" />
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-electric-blue/5 rounded-full blur-3xl" />
 
-      <div className="container mx-auto px-6 py-8 max-h-screen overflow-y-auto">
+      <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-8 w-full">
         {/* Encabezado */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-16"
           initial={{ opacity: 0, y: -30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
           <motion.h2 
-            className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-neon-blue via-electric-blue to-neon-purple bg-clip-text text-transparent mb-4"
+            className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-neon-blue via-electric-blue to-neon-purple bg-clip-text text-transparent mb-3 sm:mb-4"
             animate={{
               backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
             }}
@@ -289,7 +289,7 @@ export function Servicios() {
           />
           
           <motion.p 
-            className="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed"
+            className="text-sm sm:text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed px-4"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ delay: 0.3, duration: 0.8 }}
@@ -299,7 +299,7 @@ export function Servicios() {
         </motion.div>
 
         {/* Grid de servicios */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-7xl mx-auto">
           {servicios.map((servicio, index) => (
             <ServiceCard
               key={servicio.id}
@@ -312,13 +312,13 @@ export function Servicios() {
 
         {/* Call to action */}
         <motion.div
-          className="text-center mt-16"
+          className="text-center mt-8 sm:mt-16"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.5, duration: 0.8 }}
         >
           <motion.button
-            className="group relative px-8 py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full text-white font-semibold text-lg overflow-hidden"
+            className="group relative px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full text-white font-semibold text-base sm:text-lg overflow-hidden"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
